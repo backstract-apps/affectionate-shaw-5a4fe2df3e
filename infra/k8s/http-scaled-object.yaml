@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: affectionate-shaw-5a4fe2df3e-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-a293b5-coll-9ed5340a30fd47d991e830dc1f4c665d/ # e.g. /infallible-naveen-... affectionate-shaw-5a4fe2df3e/
+  scaleTargetRef:
+    name: affectionate-shaw-5a4fe2df3e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: affectionate-shaw-5a4fe2df3e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
